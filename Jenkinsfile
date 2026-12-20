@@ -81,19 +81,3 @@ pipeline {
         }
     }
 }
------ END -----
-
-##############################################################
-# SECTION B: Approval stage for Task 6.1
-# Paste it in the Jenkinsfile BETWEEN the 'Docker Build' stage
-# and the 'Deploy' stage (inside 'stages { ... }').
-##############################################################
------ BEGIN -----
-        stage('Approval') {
-            options {
-                timeout(time: 5, unit: 'MINUTES')
-            }
-            steps {
-                input message: "Deploy build #${BUILD_NUMBER} to the server?", ok: 'Deploy'
-            }
-        }
